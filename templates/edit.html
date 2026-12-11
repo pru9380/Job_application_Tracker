@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Job Application</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="section">
+
+        <h2>Edit Job Application</h2>
+
+        <form method="POST">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Company Name</label>
+                    <input type="text" name="company"
+                           value="{{ job.company }}" required>
+                </div>
+
+                <div>
+                    <label>Job Role</label>
+                    <input type="text" name="role"
+                           value="{{ job.role }}" required>
+                </div>
+
+                <div>
+                    <label>Location</label>
+                    <input type="text" name="location"
+                           value="{{ job.location }}">
+                </div>
+
+                <div>
+                    <label>Application Date</label>
+                    <input type="date" name="applied_date"
+                           value="{{ job.applied_date or '' }}">
+                </div>
+
+                <div>
+                    <label>Interview Date</label>
+                    <input type="date" name="interview_date"
+                           value="{{ job.interview_date or '' }}">
+                </div>
+
+                <div>
+                    <label>Follow-up Date</label>
+                    <input type="date" name="follow_up_date"
+                           value="{{ job.follow_up_date or '' }}">
+                </div>
+
+                <div>
+                    <label>Application Status</label>
+                    <select name="status">
+
+                        {% for status in statuses %}
+                        <option value="{{ status }}"
+                            {% if job.status == status %}selected{% endif %}>
+                            {{ status }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+            </div>
+
+            <label>Notes</label>
+
+            <textarea name="notes">{{ job.notes or '' }}</textarea>
+
+            <button type="submit">Update Application</button>
+
+            <a href="{{ url_for('index') }}" class="btn">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
